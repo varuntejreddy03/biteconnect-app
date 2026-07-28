@@ -201,7 +201,7 @@ export default function Subscribe() {
                   </RadioGroup>
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field label="Days Per Week *" htmlFor="days">
-                      <Select value={data.days_per_week} onValueChange={(v) => set("days_per_week", v)} required>
+                      <Select value={data.days_per_week} onValueChange={(v) => set("days_per_week", v ?? "")} required>
                         <SelectTrigger id="days" className="w-full"><SelectValue placeholder="Select days" /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="5 days">5 days</SelectItem>

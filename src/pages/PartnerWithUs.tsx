@@ -185,7 +185,7 @@ export default function PartnerWithUs() {
               </div>
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field label="Kitchen Type *" htmlFor="ktype">
-                  <Select value={fields.kitchen_type} onValueChange={(v) => set("kitchen_type", v)} required>
+                  <Select value={fields.kitchen_type} onValueChange={(v) => set("kitchen_type", v ?? "")} required>
                     <SelectTrigger id="ktype" className="w-full"><SelectValue placeholder="Select type" /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="Cloud Kitchen">Cloud Kitchen</SelectItem>

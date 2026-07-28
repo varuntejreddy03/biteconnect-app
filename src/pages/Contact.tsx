@@ -147,7 +147,7 @@ export default function Contact() {
                 </Field>
               </div>
               <Field label="I'm interested in *" htmlFor="interest">
-                <Select value={fields.interest} onValueChange={(v) => set("interest", v)} required>
+                <Select value={fields.interest} onValueChange={(v) => set("interest", v ?? "")} required>
                   <SelectTrigger id="interest" className="w-full">
                     <SelectValue placeholder="Select an option" />
                   </SelectTrigger>
