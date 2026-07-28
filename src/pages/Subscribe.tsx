@@ -2,26 +2,18 @@ import { useState, type FormEvent } from "react"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Checkbox } from "@/components/ui/checkbox"
 import { Section } from "@/components/shared/Section"
 import { Field } from "@/components/shared/Field"
-import { FormSuccess, FormError } from "@/components/shared/FormStatus"
-import { WEB3FORMS_ACCESS_KEY, submitToWeb3Forms } from "@/lib/web3forms"
+import { sendSubscriptionEmail } from "@/lib/email"
 import { QrCode, User, GraduationCap, CalendarCheck, CreditCard, CheckCircle2, ChevronRight, ChevronLeft } from "lucide-react"
 
 const PLANS = [
-  { value: "Monthly - Rs.138/meal",   label: "Monthly",  price: "₹138", sub: "per meal · billed monthly",  tag: "Flexible" },
-  { value: "3-Month - Rs.135/meal",   label: "3-Month",  price: "₹135", sub: "per meal · billed quarterly", tag: "Popular",    featured: true },
-  { value: "6-Month - Rs.132/meal",   label: "6-Month",  price: "₹132", sub: "per meal · billed bi-annually",tag: "Best Value" },
-  { value: "Same-day - Rs.140/meal",  label: "Same-day", price: "₹140", sub: "per meal · no commitment",    tag: "On-demand" },
+  { value: "Monthly - Rs.138/meal",  label: "Monthly",  price: "Rs.138", sub: "per meal, billed monthly",       tag: "Flexible" },
+  { value: "3-Month - Rs.135/meal",  label: "3-Month",  price: "Rs.135", sub: "per meal, billed quarterly",     tag: "Popular",   featured: true },
+  { value: "6-Month - Rs.132/meal",  label: "6-Month",  price: "Rs.132", sub: "per meal, billed bi-annually",   tag: "Best Value" },
+  { value: "Same-day - Rs.140/meal", label: "Same-day", price: "Rs.140", sub: "per meal, no commitment",        tag: "On-demand" },
 ]
 
 const STEPS = [
@@ -32,17 +24,15 @@ const STEPS = [
 ]
 
 type FormData = {
-  email: string; parent_name: string; phone: string; alternate_phone: string
+  parent_name: string; email: string; phone: string; alternate_phone: string
   child_name: string; grade_section: string; school_address: string; roll_number: string
-  plan: string; days_per_week: string; start_date: string
-  utr_number: string; send_copy: boolean
+  plan: string; days_per_week: string; start_date: string; utr_number: string
 }
 
 const EMPTY: FormData = {
-  email: "", parent_name: "", phone: "", alternate_phone: "",
+  parent_name: "", email: "", phone: "", alternate_phone: "",
   child_name: "", grade_section: "", school_address: "", roll_number: "",
-  plan: "Monthly - Rs.138/meal", days_per_week: "", start_date: "",
-  utr_number: "", send_copy: false,
+  plan: "Monthly - Rs.138/meal", days_per_week: "", start_date: "", utr_number: "",
 }
 
 export default function Subscribe() {
@@ -51,7 +41,7 @@ export default function Subscribe() {
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle")
   const [error, setError] = useState("")
 
-  function set(field: keyof FormData, value: string | boolean) {
+  function set(field: keyof FormData, value: string) {
     setData((d) => ({ ...d, [field]: value }))
   }
 
@@ -62,8 +52,13 @@ export default function Subscribe() {
     e.preventDefault()
     setStatus("submitting")
     setError("")
+    const plan = PLANS.find((p) => p.value === data.plan)
     try {
-      await submitToWeb3Forms(e.currentTarget)
+      await sendSubscriptionEmail({
+        ...data,
+        plan_label: plan?.label ?? "",
+        plan_price: plan?.price ?? "",
+      })
       setStatus("success")
       setData(EMPTY)
       setStep(1)
@@ -82,7 +77,7 @@ export default function Subscribe() {
           </div>
           <h2 className="text-2xl font-semibold">You're all set!</h2>
           <p className="text-muted-foreground">
-            Your subscription request has been received. We'll confirm everything on WhatsApp shortly.
+            Your subscription request has been received. We'll confirm everything shortly.
           </p>
           <Button className="rounded-full bg-brand-green px-8 hover:bg-brand-green-dark" onClick={() => setStatus("idle")}>
             Submit Another
@@ -94,15 +89,12 @@ export default function Subscribe() {
 
   return (
     <>
-      {/* Hero */}
       <section className="overflow-hidden pb-10 pt-14 md:pt-20">
         <div className="mx-auto max-w-2xl px-6 text-center">
           <span className="mb-3 inline-block text-xs font-bold uppercase tracking-[0.16em] text-brand-gold">
             Lunch Subscription
           </span>
-          <h1 className="text-4xl font-semibold sm:text-5xl">
-            Subscribe to daily lunch.
-          </h1>
+          <h1 className="text-4xl font-semibold sm:text-5xl">Subscribe to daily lunch.</h1>
           <p className="mt-4 text-lg text-muted-foreground">
             Fresh, verified meals delivered to school every day — pick a plan and get started in minutes.
           </p>
@@ -120,15 +112,7 @@ export default function Subscribe() {
               return (
                 <div key={s.id} className="flex flex-1 items-center">
                   <div className="flex flex-col items-center gap-1.5">
-                    <div
-                      className={`flex size-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${
-                        done
-                          ? "border-brand-green bg-brand-green text-white"
-                          : active
-                          ? "border-primary bg-primary text-white shadow-lg shadow-primary/20"
-                          : "border-border bg-card text-muted-foreground"
-                      }`}
-                    >
+                    <div className={`flex size-10 items-center justify-center rounded-full border-2 transition-all duration-300 ${done ? "border-brand-green bg-brand-green text-white" : active ? "border-primary bg-primary text-white shadow-lg shadow-primary/20" : "border-border bg-card text-muted-foreground"}`}>
                       {done ? <CheckCircle2 className="size-5" /> : <s.icon className="size-4" />}
                     </div>
                     <span className={`hidden text-xs font-medium sm:block ${active ? "text-primary" : done ? "text-brand-green" : "text-muted-foreground"}`}>
@@ -143,35 +127,18 @@ export default function Subscribe() {
             })}
           </div>
 
-          {status === "error" && <FormError className="mb-6">{error}</FormError>}
+          {status === "error" && (
+            <div className="mb-6 rounded-xl border border-destructive/30 bg-destructive/10 px-4 py-3 text-sm text-destructive">
+              {error}
+            </div>
+          )}
 
           <Card className="border-border p-8 shadow-sm sm:p-10">
             <form onSubmit={handleSubmit}>
-              <input type="hidden" name="access_key" value={WEB3FORMS_ACCESS_KEY} />
-              <input type="hidden" name="subject" value="New Lunch Subscription — BiteConnect" />
-              <input type="hidden" name="from_name" value="BiteConnect Subscription Form" />
-              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
-              {/* Carry all data as hidden fields when on final step */}
-              {step === 4 && (
-                <>
-                  <input type="hidden" name="email" value={data.email} />
-                  <input type="hidden" name="parent_name" value={data.parent_name} />
-                  <input type="hidden" name="phone" value={data.phone} />
-                  <input type="hidden" name="alternate_phone" value={data.alternate_phone} />
-                  <input type="hidden" name="child_name" value={data.child_name} />
-                  <input type="hidden" name="grade_section" value={data.grade_section} />
-                  <input type="hidden" name="school_address" value={data.school_address} />
-                  <input type="hidden" name="roll_number" value={data.roll_number} />
-                  <input type="hidden" name="plan" value={data.plan} />
-                  <input type="hidden" name="days_per_week" value={data.days_per_week} />
-                  <input type="hidden" name="start_date" value={data.start_date} />
-                </>
-              )}
 
-              {/* ── Step 1: Your Details ── */}
               {step === 1 && (
                 <div className="space-y-6">
-                  <StepHeader icon={User} title="Your Details" desc="We'll use this to confirm your subscription on WhatsApp." />
+                  <StepHeader icon={User} title="Your Details" desc="We'll use this to confirm your subscription." />
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field label="Full Name *" htmlFor="pname">
                       <Input id="pname" value={data.parent_name} onChange={(e) => set("parent_name", e.target.value)} required placeholder="Your full name" />
@@ -181,7 +148,7 @@ export default function Subscribe() {
                     </Field>
                   </div>
                   <div className="grid gap-5 sm:grid-cols-2">
-                    <Field label="WhatsApp Number *" htmlFor="phone">
+                    <Field label="Phone Number *" htmlFor="phone">
                       <Input id="phone" value={data.phone} onChange={(e) => set("phone", e.target.value)} type="tel" required placeholder="+91 XXXXX XXXXX" />
                     </Field>
                     <Field label="Alternate Number" htmlFor="altphone">
@@ -192,7 +159,6 @@ export default function Subscribe() {
                 </div>
               )}
 
-              {/* ── Step 2: Student Info ── */}
               {step === 2 && (
                 <div className="space-y-6">
                   <StepHeader icon={GraduationCap} title="Student Info" desc="Details about the student who will receive the meals." />
@@ -201,7 +167,7 @@ export default function Subscribe() {
                       <Input id="cname" value={data.child_name} onChange={(e) => set("child_name", e.target.value)} required placeholder="Student's full name" />
                     </Field>
                     <Field label="Class / Grade & Section *" htmlFor="grade">
-                      <Input id="grade" value={data.grade_section} onChange={(e) => set("grade_section", e.target.value)} required placeholder="e.g. Grade 4 – B" />
+                      <Input id="grade" value={data.grade_section} onChange={(e) => set("grade_section", e.target.value)} required placeholder="e.g. Grade 4 - B" />
                     </Field>
                   </div>
                   <div className="grid gap-5 sm:grid-cols-2">
@@ -216,47 +182,27 @@ export default function Subscribe() {
                 </div>
               )}
 
-              {/* ── Step 3: Plan & Schedule ── */}
               {step === 3 && (
                 <div className="space-y-6">
                   <StepHeader icon={CalendarCheck} title="Plan & Schedule" desc="Choose a subscription plan and your preferred start date." />
-
-                  <RadioGroup
-                    value={data.plan}
-                    onValueChange={(v) => set("plan", v)}
-                    className="grid gap-3 sm:grid-cols-2"
-                  >
+                  <RadioGroup value={data.plan} onValueChange={(v) => set("plan", v)} className="grid gap-3 sm:grid-cols-2">
                     {PLANS.map((p) => (
-                      <label
-                        key={p.value}
-                        className={`relative flex cursor-pointer flex-col gap-1 rounded-2xl border-2 p-5 transition-all duration-200 ${
-                          data.plan === p.value
-                            ? "border-primary bg-primary/5 shadow-md shadow-primary/10"
-                            : "border-border bg-card hover:border-primary/40 hover:bg-muted/40"
-                        }`}
-                      >
+                      <label key={p.value} className={`relative flex cursor-pointer flex-col gap-1 rounded-2xl border-2 p-5 transition-all duration-200 ${data.plan === p.value ? "border-primary bg-primary/5 shadow-md shadow-primary/10" : "border-border bg-card hover:border-primary/40 hover:bg-muted/40"}`}>
                         <RadioGroupItem value={p.value} className="sr-only" />
                         <div className="flex items-start justify-between">
                           <span className="text-base font-semibold text-primary">{p.label}</span>
-                          <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${p.featured ? "bg-brand-gold/15 text-brand-gold" : "bg-muted text-muted-foreground"}`}>
-                            {p.tag}
-                          </span>
+                          <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${p.featured ? "bg-brand-gold/15 text-brand-gold" : "bg-muted text-muted-foreground"}`}>{p.tag}</span>
                         </div>
                         <span className="font-heading text-2xl font-semibold text-primary">{p.price}</span>
                         <span className="text-xs text-muted-foreground">{p.sub}</span>
-                        {data.plan === p.value && (
-                          <CheckCircle2 className="absolute right-3 bottom-3 size-4 text-primary" />
-                        )}
+                        {data.plan === p.value && <CheckCircle2 className="absolute right-3 bottom-3 size-4 text-primary" />}
                       </label>
                     ))}
                   </RadioGroup>
-
                   <div className="grid gap-5 sm:grid-cols-2">
                     <Field label="Days Per Week *" htmlFor="days">
                       <Select value={data.days_per_week} onValueChange={(v) => set("days_per_week", v)} required>
-                        <SelectTrigger id="days" className="w-full">
-                          <SelectValue placeholder="Select days" />
-                        </SelectTrigger>
+                        <SelectTrigger id="days" className="w-full"><SelectValue placeholder="Select days" /></SelectTrigger>
                         <SelectContent>
                           <SelectItem value="5 days">5 days</SelectItem>
                           <SelectItem value="6 days">6 days</SelectItem>
@@ -271,12 +217,9 @@ export default function Subscribe() {
                 </div>
               )}
 
-              {/* ── Step 4: Payment ── */}
               {step === 4 && (
                 <div className="space-y-6">
                   <StepHeader icon={CreditCard} title="Payment" desc="Scan the QR code, pay for your selected plan, then enter the UTR number below." />
-
-                  {/* Summary pill */}
                   <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-muted/60 px-5 py-4 text-sm">
                     <span className="font-medium text-primary">{data.child_name}</span>
                     <span className="text-muted-foreground">·</span>
@@ -286,7 +229,6 @@ export default function Subscribe() {
                     <span className="text-muted-foreground">·</span>
                     <span className="text-muted-foreground">{data.days_per_week}</span>
                   </div>
-
                   <div className="flex flex-col items-center gap-3 rounded-2xl border-2 border-dashed border-border bg-muted/30 py-10">
                     <div className="flex size-28 items-center justify-center rounded-2xl border border-border bg-card shadow-sm">
                       <div className="flex flex-col items-center gap-1.5 text-xs text-muted-foreground">
@@ -297,44 +239,17 @@ export default function Subscribe() {
                     <p className="text-sm font-medium text-primary">Scan to pay via UPI</p>
                     <p className="text-xs text-muted-foreground">Replace this block with your UPI QR image before publishing.</p>
                   </div>
-
                   <Field label="UTR / Transaction Reference Number *" htmlFor="utr">
-                    <Input
-                      id="utr"
-                      name="utr_number"
-                      value={data.utr_number}
-                      onChange={(e) => set("utr_number", e.target.value)}
-                      required
-                      placeholder="Enter UTR or transaction ID"
-                    />
+                    <Input id="utr" value={data.utr_number} onChange={(e) => set("utr_number", e.target.value)} required placeholder="Enter UTR or transaction ID" />
                   </Field>
-
-                  <label className="flex cursor-pointer items-center gap-3 text-sm text-muted-foreground">
-                    <Checkbox
-                      name="send_copy"
-                      checked={data.send_copy}
-                      onCheckedChange={(v) => set("send_copy", !!v)}
-                      value="Yes"
-                    />
-                    Send me a copy of my responses
-                  </label>
-
                   <div className="flex gap-3">
                     <Button type="button" variant="outline" onClick={back} className="rounded-full px-6">
                       <ChevronLeft className="size-4" /> Back
                     </Button>
-                    <Button
-                      type="submit"
-                      size="lg"
-                      disabled={status === "submitting" || !data.utr_number}
-                      className="flex-1 rounded-full bg-brand-green hover:bg-brand-green-dark"
-                    >
-                      {status === "submitting" ? "Submitting…" : "Confirm Subscription"}
+                    <Button type="submit" size="lg" disabled={status === "submitting" || !data.utr_number} className="flex-1 rounded-full bg-brand-green hover:bg-brand-green-dark">
+                      {status === "submitting" ? "Sending..." : "Confirm Subscription"}
                     </Button>
                   </div>
-                  <p className="text-center text-xs text-muted-foreground">
-                    Submissions are delivered to biteconnect.in@gmail.com via Web3Forms.
-                  </p>
                 </div>
               )}
             </form>
