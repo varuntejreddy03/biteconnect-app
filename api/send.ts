@@ -1,6 +1,7 @@
 import { Resend } from "resend"
 
-const resend = new Resend(process.env.RESEND_API_KEY)
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const resend = new Resend((globalThis as any).process?.env?.RESEND_API_KEY)
 const TO = "contact@biteconnect.in"
 const FROM = "BiteConnect Forms <onboarding@resend.dev>"
 
