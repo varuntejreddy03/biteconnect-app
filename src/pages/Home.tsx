@@ -5,7 +5,6 @@ import {
 } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Section, Eyebrow } from "@/components/shared/Section"
-import logoMain from "@/assets/brand/logo-main.png"
 
 const IMG = {
   hero:      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1800&q=90&auto=format&fit=crop",
