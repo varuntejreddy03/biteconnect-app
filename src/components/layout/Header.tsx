@@ -72,11 +72,10 @@ export function Header() {
           {/* Desktop CTA */}
           <div className="hidden items-center gap-3 lg:flex">
             <Button
-              size="sm"
-              className="rounded-full bg-brand-green px-5 text-white hover:bg-brand-green-dark"
+              className="rounded-full bg-brand-green px-6 text-white hover:bg-brand-green-dark"
               render={<Link to="/subscribe" />}
             >
-              Subscribe <ArrowRight className="size-3.5" />
+              Subscribe <ArrowRight className="size-4" />
             </Button>
           </div>
 

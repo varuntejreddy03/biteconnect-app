@@ -9,9 +9,9 @@ import { Section, Eyebrow } from "@/components/shared/Section"
 import { cn } from "@/lib/utils"
 
 const IMG = {
-  subscription: "https://images.unsplash.com/photo-1555244162-803834f70033?w=1000&q=85&auto=format&fit=crop",
-  catering:     "https://images.unsplash.com/photo-1530062845289-9109b2c9c868?w=1400&q=90&auto=format&fit=crop",
-  kitchen:      "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=85&auto=format&fit=crop",
+  subscription: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1000&q=85&auto=format&fit=crop",
+  catering:     "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=90&auto=format&fit=crop",
+  kitchen:      "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=85&auto=format&fit=crop",
 }
 
 const SUB_TARGETS = [
@@ -111,7 +111,7 @@ export default function Services() {
           </div>
 
           <div className="overflow-hidden rounded-3xl shadow-2xl shadow-primary/10">
-            <img src={IMG.subscription} alt="Office meal service" className="h-[460px] w-full object-cover" />
+            <img src={IMG.subscription} alt="Office meal service" loading="lazy" className="h-[460px] w-full object-cover" />
           </div>
         </div>
 
@@ -162,6 +162,7 @@ export default function Services() {
                 ))}
               </ul>
               <Button
+                size="lg"
                 className={cn(
                   "mt-8 w-full rounded-full",
                   plan.featured
@@ -186,7 +187,7 @@ export default function Services() {
 
       {/* ── Catering ── */}
       <section id="catering" className="relative overflow-hidden">
-        <img src={IMG.catering} alt="Catering spread" className="h-[560px] w-full object-cover object-center" />
+        <img src={IMG.catering} alt="Catering spread" loading="lazy" className="h-[560px] w-full object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#050e1a]/90 via-[#050e1a]/65 to-[#050e1a]/20" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#050e1a]/50 via-transparent to-transparent" />
         <div className="absolute inset-0 flex items-center">

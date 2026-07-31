@@ -113,7 +113,7 @@ export default function Contact() {
             <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6">
               <p className="text-sm font-semibold text-primary">Looking to onboard a kitchen?</p>
               <p className="mt-1.5 text-sm text-muted-foreground">Kitchen partners should use our dedicated partner form.</p>
-              <Button size="sm" variant="outline" className="mt-4 rounded-full border-primary text-primary hover:bg-primary hover:text-white" render={<Link to="/partner-with-us" />}>
+              <Button variant="outline" className="mt-4 rounded-full border-primary px-6 text-primary hover:bg-primary hover:text-white" render={<Link to="/partner-with-us" />}>
                 Go to Partner Form <ArrowRight className="size-3.5" />
               </Button>
             </div>

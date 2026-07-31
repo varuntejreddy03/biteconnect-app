@@ -10,8 +10,8 @@ import { Field } from "@/components/shared/Field"
 import { sendPartnerEmail } from "@/lib/email"
 
 const IMG = {
-  hero:    "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1400&q=90&auto=format&fit=crop",
-  kitchen: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85&auto=format&fit=crop",
+  hero:    "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=1400&q=90&auto=format&fit=crop",
+  kitchen: "https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=900&q=85&auto=format&fit=crop",
 }
 
 const BENEFITS = [
@@ -92,7 +92,7 @@ export default function PartnerWithUs() {
   return (
     <>
       <section className="relative flex min-h-[55vh] items-end overflow-hidden md:items-center">
-        <img src={IMG.hero} alt="" aria-hidden className="absolute inset-0 h-full w-full object-cover object-center" />
+        <img src={IMG.hero} alt="" aria-hidden loading="eager" className="absolute inset-0 h-full w-full object-cover object-center" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#050e1a] via-[#050e1a]/60 to-[#050e1a]/20" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#050e1a]/80 via-[#050e1a]/40 to-transparent" />
         <div className="relative mx-auto w-full max-w-6xl px-5 pb-14 pt-24 md:py-0">
@@ -132,7 +132,7 @@ export default function PartnerWithUs() {
       <Section alt>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="overflow-hidden rounded-3xl shadow-2xl shadow-primary/10">
-            <img src={IMG.kitchen} alt="Kitchen partner" className="h-[400px] w-full object-cover" />
+            <img src={IMG.kitchen} alt="Kitchen partner" loading="lazy" className="h-[400px] w-full object-cover" />
           </div>
           <div>
             <Eyebrow>Who Can Apply</Eyebrow>
