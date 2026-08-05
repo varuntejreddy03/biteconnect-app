@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom"
-import { Mail, MapPin, ArrowRight, Phone } from "lucide-react"
+import { Mail, ArrowRight, Phone } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import logoIcon from "@/assets/brand/icon-square.png"
 
@@ -77,12 +77,6 @@ export function Footer() {
                 </span>
                 +91 91009 52534
               </a>
-              <div className="flex items-center gap-2.5 text-sm">
-                <span className="flex size-7 items-center justify-center rounded-lg bg-white/8">
-                  <MapPin className="size-3.5 text-white/40" />
-                </span>
-                Kondapur, Hyderabad
-              </div>
             </div>
           </div>
 

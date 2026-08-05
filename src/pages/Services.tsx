@@ -9,9 +9,9 @@ import { Section, Eyebrow } from "@/components/shared/Section"
 import { cn } from "@/lib/utils"
 
 const IMG = {
-  subscription: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?w=1000&q=85&auto=format&fit=crop",
-  catering:     "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1400&q=90&auto=format&fit=crop",
-  kitchen:      "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=85&auto=format&fit=crop",
+  subscription: "/website images/Services - 01.png",
+  catering:     "/website images/Catering for any occasion.png",
+  kitchen:      "/website images/Services - 02.png",
 }
 
 const SUB_TARGETS = [

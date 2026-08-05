@@ -12,15 +12,14 @@ const IMG = {
   hero:      "/website images/main background.png",
   school:    "/website images/Services - 01.png",
   office:    "/website images/Services - 02.png",
-  community: "/website images/About page - our mission.png",
+  community: "/website images/how it works.png",
   catering:  "/website images/Catering for any occasion.png",
-  kitchen:   "/website images/how it works.png",
-  tiffin:    "/website images/About page - img1.png",
+  kitchen:   "/website images/About page - our mission.png",
 }
 
 const STATS = [
   { end: 100,  suffix: "%",  prefix: "",     label: "FSSAI-verified kitchens", icon: ShieldCheck,   color: "text-brand-green" },
-  { end: 5000, suffix: "+",  prefix: "",     label: "Meals served daily",      icon: Flame,         color: "text-brand-gold"  },
+  { end: 260,  suffix: "+",  prefix: "",     label: "Meals served daily",      icon: Flame,         color: "text-brand-gold"  },
   { end: 132,  suffix: "",   prefix: "Rs.",  label: "Starting per meal",       icon: Sparkles,      color: "text-primary"     },
   { end: 3,    suffix: "+",  prefix: "",     label: "Flexible plans",           icon: CalendarRange, color: "text-primary"     },
 ]
@@ -66,11 +65,11 @@ const WHY_US = [
 
 const GALLERY = [
   { src: "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&q=85&auto=format&fit=crop", label: "Dal Rice" },
-  { src: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=85&auto=format&fit=crop", label: "Thali" },
+  { src: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=85&auto=format&fit=crop", label: "Thali" },
   { src: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=85&auto=format&fit=crop", label: "Tiffin Box" },
   { src: "https://images.unsplash.com/photo-1630383249896-424e482df921?w=600&q=85&auto=format&fit=crop", label: "South Indian" },
   { src: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=85&auto=format&fit=crop", label: "Biryani" },
-  { src: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=85&auto=format&fit=crop", label: "Roti Sabzi" },
+  { src: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=85&auto=format&fit=crop", label: "Roti Sabzi" },
   { src: "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=85&auto=format&fit=crop", label: "Curry" },
 ]
 
@@ -168,8 +167,8 @@ function PlanSelector() {
 
 const TESTIMONIALS = [
   { quote: "BiteConnect solved our school's biggest daily headache. Parents love it, kids love it.", name: "School Administrator", role: "Hyderabad" },
-  { quote: "We went from chaotic lunch breaks to a smooth, reliable meal system in one week.", name: "Office Manager", role: "Bengaluru" },
-  { quote: "Finally, a meal service that understands what working professionals need. Consistent quality, every single day.", name: "HR Director", role: "Chennai" },
+  { quote: "We went from chaotic lunch breaks to a smooth, reliable meal system in one week.", name: "Office Manager", role: "Hyderabad" },
+  { quote: "Finally, a meal service that understands what working professionals need. Consistent quality, every single day.", name: "HR Director", role: "Hyderabad" },
 ]
 
 function StatsBar() {
@@ -297,10 +296,10 @@ export default function Home() {
         <div className="mx-auto max-w-6xl px-5">
           <p className="mb-6 text-center text-xs font-medium uppercase tracking-widest text-muted-foreground">Trusted by leading institutions</p>
           <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 opacity-60 grayscale">
-            {["Delhi Public School", "TechPark Corp", "Sunrise Apartments", "Global Academy", "InfoHub Offices"].map((name) => (
+            {["Schools", "Offices", "Communities", "Institutions", "Corporates"].map((name) => (
               <div key={name} className="flex items-center gap-2 text-sm font-semibold text-muted-foreground">
                 <div className="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-xs font-bold text-primary">
-                  {name.split(" ").map(w => w[0]).join("")}
+                  {name[0]}
                 </div>
                 {name}
               </div>
@@ -371,15 +370,8 @@ export default function Home() {
 
           {/* Image — floating cards hidden on mobile to prevent overlap */}
           <div className="relative mx-auto w-full max-w-md lg:max-w-none fade-in-right">
-            <div className="overflow-hidden rounded-3xl shadow-2xl shadow-primary/12">
-              <img src={IMG.kitchen} alt="Fresh kitchen" loading="lazy" className="h-[420px] w-full object-cover md:h-[480px]" />
-            </div>
-            <div className="absolute -bottom-5 -left-4 hidden overflow-hidden rounded-2xl border border-border bg-card shadow-xl sm:block md:-left-8">
-              <img src={IMG.tiffin} alt="Fresh tiffin" loading="lazy" className="h-24 w-36 object-cover" />
-              <div className="px-3.5 py-2.5">
-                <p className="text-xs font-semibold text-primary">Fresh daily tiffin</p>
-                <p className="text-[11px] text-muted-foreground">Delivered by 12 pm</p>
-              </div>
+            <div className="overflow-hidden rounded-3xl shadow-2xl shadow-primary/12 bg-white">
+              <img src={IMG.kitchen} alt="Fresh kitchen" loading="lazy" className="w-full object-contain" />
             </div>
             <div className="absolute -top-4 -right-4 hidden items-center gap-2.5 rounded-2xl border border-border bg-card px-4 py-3 shadow-xl sm:flex md:-right-6">
               <div className="flex size-9 items-center justify-center rounded-xl bg-brand-gold/10">

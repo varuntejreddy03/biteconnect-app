@@ -5,8 +5,8 @@ import { Section, Eyebrow } from "@/components/shared/Section"
 import logoIcon from "@/assets/brand/icon-square.png"
 
 const IMG = {
-  story:   "https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=1000&q=85&auto=format&fit=crop",
-  mission: "https://images.unsplash.com/photo-1543353071-873f17a7a088?w=1000&q=85&auto=format&fit=crop",
+  story:   "/website images/About page - img1.png",
+  mission: "/website images/About page - our mission.png",
 }
 
 const IDEA_POINTS = [
@@ -39,8 +39,8 @@ export default function About() {
       <Section tight>
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="relative">
-            <div className="overflow-hidden rounded-3xl shadow-2xl shadow-primary/10">
-              <img src={IMG.story} alt="Kitchen preparation" loading="lazy" className="h-[420px] w-full object-cover md:h-[500px]" />
+            <div className="overflow-hidden rounded-3xl shadow-2xl shadow-primary/10 bg-white">
+              <img src={IMG.story} alt="Kitchen preparation" loading="lazy" className="w-full object-contain" />
             </div>
             <div className="absolute -bottom-5 -right-4 flex items-center gap-3 rounded-2xl border border-border bg-card px-5 py-4 shadow-xl md:-right-8">
               <img src={logoIcon} alt="BiteConnect" className="size-10" />
@@ -126,8 +126,8 @@ export default function About() {
               </Button>
             </div>
           </div>
-          <div className="order-1 overflow-hidden rounded-3xl shadow-2xl shadow-primary/10 lg:order-2">
-            <img src={IMG.mission} alt="School meal service" loading="lazy" className="h-[400px] w-full object-cover" />
+          <div className="order-1 overflow-hidden rounded-3xl shadow-2xl shadow-primary/10 bg-white lg:order-2">
+            <img src={IMG.mission} alt="School meal service" loading="lazy" className="w-full object-contain" />
           </div>
         </div>
       </Section>

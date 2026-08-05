@@ -10,8 +10,8 @@ import { Field } from "@/components/shared/Field"
 import { sendPartnerEmail } from "@/lib/email"
 
 const IMG = {
-  hero:    "https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=1400&q=90&auto=format&fit=crop",
-  kitchen: "https://images.unsplash.com/photo-1556909172-54557c7e4fb7?w=900&q=85&auto=format&fit=crop",
+  hero:    "/website images/main background.png",
+  kitchen: "/website images/kitchen form.png",
 }
 
 const BENEFITS = [

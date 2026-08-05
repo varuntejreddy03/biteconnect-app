@@ -92,8 +92,8 @@ const SECTIONS = [
     title: "9. Grievance & Contact",
     content: (
       <p>For any questions, concerns, or grievances regarding this policy, food service issues, or data handling, please contact us at{" "}
-        <a href="mailto:biteconnect.in@gmail.com" className="font-semibold text-brand-green hover:underline">
-          biteconnect.in@gmail.com
+        <a href="mailto:contact@biteconnect.in" className="font-semibold text-brand-green hover:underline">
+          contact@biteconnect.in
         </a>. We aim to acknowledge grievances within 2 business days.
       </p>
     ),

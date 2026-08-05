@@ -1,9 +1,8 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom"
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
 import { Layout } from "@/components/layout/Layout"
 import Home from "@/pages/Home"
 import About from "@/pages/About"
 import Services from "@/pages/Services"
-import Subscribe from "@/pages/Subscribe"
 import PartnerWithUs from "@/pages/PartnerWithUs"
 import Contact from "@/pages/Contact"
 import PrivacyPolicy from "@/pages/PrivacyPolicy"
@@ -17,7 +16,7 @@ function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="services" element={<Services />} />
-          <Route path="subscribe" element={<Subscribe />} />
+          <Route path="subscribe" element={<Navigate to="/contact" replace />} />
           <Route path="partner-with-us" element={<PartnerWithUs />} />
           <Route path="contact" element={<Contact />} />
           <Route path="privacy-policy" element={<PrivacyPolicy />} />
