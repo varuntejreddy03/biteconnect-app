@@ -12,7 +12,7 @@ import { sendEnquiryEmail } from "@/lib/email"
 const CONTACT_INFO = [
   { icon: Mail,   title: "Email",            value: "contact@biteconnect.in", href: "mailto:contact@biteconnect.in", highlight: true },
   { icon: Phone,  title: "Phone / WhatsApp", value: "+91 91009 52534",           href: "tel:+919100952534" },
-  { icon: MapPin, title: "Location",         value: "Kondapur, Hyderabad, Telangana" },
+  { icon: MapPin, title: "Location",         value: "Hyderabad" },
   { icon: Clock3, title: "Response Time",    value: "Within 1-2 business days" },
 ]
 

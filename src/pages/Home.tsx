@@ -12,9 +12,9 @@ const IMG = {
   hero:      "/website images/main background.png",
   school:    "/website images/Services - 01.png",
   office:    "/website images/Services - 02.png",
-  community: "/website images/how it works.png",
+  community: "/website images/About page - img1.png",
   catering:  "/website images/Catering for any occasion.png",
-  kitchen:   "/website images/About page - our mission.png",
+  kitchen:   "/website images/how it works.png",
 }
 
 const STATS = [
@@ -64,9 +64,9 @@ const WHY_US = [
 ]
 
 const GALLERY = [
-  { src: "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600&q=85&auto=format&fit=crop", label: "Dal Rice" },
+  { src: "/website images/dalrice.png", label: "Dal Rice" },
   { src: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=600&q=85&auto=format&fit=crop", label: "Thali" },
-  { src: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600&q=85&auto=format&fit=crop", label: "Tiffin Box" },
+  { src: "/website images/tiffinbox.png", label: "Tiffin Box" },
   { src: "https://images.unsplash.com/photo-1630383249896-424e482df921?w=600&q=85&auto=format&fit=crop", label: "South Indian" },
   { src: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?w=600&q=85&auto=format&fit=crop", label: "Biryani" },
   { src: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=85&auto=format&fit=crop", label: "Roti Sabzi" },
