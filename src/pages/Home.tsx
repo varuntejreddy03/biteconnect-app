@@ -12,7 +12,7 @@ const IMG = {
   hero:      "/website images/main background.png",
   school:    "/website images/Services - 01.png",
   office:    "/website images/Services - 02.png",
-  community: "/website images/About page - img1.png",
+  community: "/gated-community.jpg",
   catering:  "/website images/Catering for any occasion.png",
   kitchen:   "/website images/how it works.png",
 }
@@ -72,98 +72,6 @@ const GALLERY = [
   { src: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600&q=85&auto=format&fit=crop", label: "Roti Sabzi" },
   { src: "https://images.unsplash.com/photo-1455619452474-d2be8b1e70cd?w=600&q=85&auto=format&fit=crop", label: "Curry" },
 ]
-
-const PLANS = [
-  {
-    id: "monthly",
-    label: "Monthly",
-    price: 132,
-    per: "meal",
-    total: "~Rs. 2,900/mo",
-    badge: "",
-    features: ["20 meals/month", "Flexible skip days", "Cancel anytime", "Standard support"],
-    color: "border-primary/30 bg-primary/4",
-    active: "border-primary bg-primary text-white",
-  },
-  {
-    id: "quarterly",
-    label: "3 Months",
-    price: 118,
-    per: "meal",
-    total: "~Rs. 7,800 total",
-    badge: "Popular",
-    features: ["60 meals / quarter", "Flexible skip days", "Priority matching", "Dedicated support"],
-    color: "border-brand-green/30 bg-brand-green/4",
-    active: "border-brand-green bg-brand-green text-white",
-  },
-  {
-    id: "biannual",
-    label: "6 Months",
-    price: 105,
-    per: "meal",
-    total: "~Rs. 13,800 total",
-    badge: "Best Value",
-    features: ["120 meals / 6 months", "Flexible skip days", "Priority matching", "Dedicated support"],
-    color: "border-brand-gold/30 bg-brand-gold/4",
-    active: "border-brand-gold bg-brand-gold text-[#050e1a]",
-  },
-]
-
-function PlanSelector() {
-  return (
-    <Section id="plans">
-      <div className="mx-auto max-w-xl text-center">
-        <Eyebrow>Pricing</Eyebrow>
-        <h2 className="text-3xl font-semibold sm:text-4xl">Pick the plan that fits.</h2>
-        <p className="mt-4 text-muted-foreground">All plans include FSSAI-verified kitchens, daily fresh cooking and reliable delivery.</p>
-      </div>
-
-      {/* All 3 plans side by side */}
-      <div className="mt-12 grid gap-6 md:grid-cols-3">
-        {PLANS.map((plan, i) => (
-          <div
-            key={plan.id}
-            style={{ transitionDelay: `${i * 100}ms` }}
-            className={`stagger-card relative rounded-3xl border-2 p-7 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${
-              plan.id === "quarterly" ? "border-brand-green bg-brand-green/5 md:scale-105 md:z-10" : plan.color
-            }`}
-          >
-            {plan.badge && (
-              <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-brand-gold px-4 py-1 text-xs font-bold text-[#050e1a] shadow-md">
-                {plan.badge}
-              </span>
-            )}
-            <p className="text-sm font-semibold text-muted-foreground uppercase tracking-widest">{plan.label}</p>
-            <p className="mt-2 font-heading text-4xl font-semibold text-primary">
-              Rs.{plan.price}
-              <span className="text-base font-normal text-muted-foreground">/{plan.per}</span>
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">{plan.total}</p>
-            <ul className="mt-6 space-y-3">
-              {plan.features.map((f) => (
-                <li key={f} className="flex items-center gap-2.5 text-sm">
-                  <CheckCircle2 className="size-4 shrink-0 text-brand-green" />
-                  {f}
-                </li>
-              ))}
-            </ul>
-            <Button
-              size="lg"
-              className={`mt-8 w-full rounded-full hover:-translate-y-0.5 ${
-                plan.id === "quarterly"
-                  ? "bg-brand-green text-white hover:bg-brand-green-dark"
-                  : "bg-primary text-white hover:bg-brand-navy-light"
-              }`}
-              render={<Link to="/subscribe" />}
-            >
-              Get Started <ArrowRight className="size-4" />
-            </Button>
-          </div>
-        ))}
-      </div>
-    </Section>
-  )
-}
 
 const TESTIMONIALS = [
   { quote: "BiteConnect solved our school's biggest daily headache. Parents love it, kids love it.", name: "School Administrator", role: "Hyderabad" },
@@ -472,9 +380,6 @@ export default function Home() {
           ))}
         </div>
       </Section>
-
-      {/* PLAN SELECTOR */}
-      <PlanSelector />
 
       {/* TESTIMONIALS */}
       <Section alt>
